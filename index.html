@@ -353,7 +353,7 @@ const MATERIAL = {
   agencia:   [/^(localhost|127.)/.test(location.hostname)?'media/concepto-web.mp4':'media/concepto-web.webm'],       // 0: video del concepto Bioferia (estación 1)
   pictos:    [null,null,null,null,null,null,null],
   espacios:  [null],                       // 0: panel de lámina
-  posteres:  ['assets/posters/agua.png','assets/posters/aire.png','assets/posters/celebrar1.png','assets/posters/celebrar2.png','assets/posters/fuego.jpg','assets/posters/tierra.png'],
+  posteres:  ['assets/posters/fuego.jpg','assets/posters/n_rojo.webp','assets/posters/n_blanco.webp','assets/posters/aire.png','assets/posters/n_cian.webp','assets/posters/n_mariposa.webp','assets/posters/agua.png','assets/posters/tierra.png','assets/posters/n_grises.webp','assets/posters/n_conectar.webp','assets/posters/n_libelula.webp','assets/posters/celebrar1.png'],/* los 12 del anillo, en este orden (el 1.º es el de fuego, que abre su video) */
   editorial: [null,null,null,null,null,null,null],  // 0 portada, 1-2 doble página, 3-6 folleto
   marketing: [null,null,null,null],
   web:       ['media/web-home.webp'],                       // 0: captura de la web
@@ -1022,12 +1022,13 @@ station({id:'espacios',az:D(112),R:27,y:-.6,title:'Espacios 3D',text:'El predio 
   espG=g;const gl=glow('#8fd0d8',10,.1);gl.position.y=-1.5;g.add(gl)});
 
 /* 5 Pósters */
+const POSCOL=['#FA3710','#FA3710','#FA3710','#01DAC7','#01DAC7','#01DAC7','#005BFC','#FED108','#FA3710','#01DAC7','#01DAC7','#FF0099'];/* luz del piso según el póster */
 const POSN=[{n:'Agua',v:'Transformar',c:'#005BFC'},{n:'Aire',v:'Conectar',c:'#01DAC7'},{n:'Corazón',v:'Celebrar',c:'#FF0099'},{n:'Corazón',v:'Celebrar',c:'#FF0099'},{n:'Fuego',v:'Hacer',c:'#FA3710'},{n:'Tierra',v:'Cuidar',c:'#FED108'}];
 const POSC=12,posMeshes=[],posG=[];let posG0=null,posCf=0,posCt=0;
 /* carrusel de pósters: anillo que gira; el póster elegido sale al frente */
 station({id:'posteres',az:D(142),R:27,y:1,title:'Pósters conceptuales',text:'Un anillo de piezas que traducen los elementos en color y forma.\nArrastrá para girarlo y tocá un póster para traerlo al frente.',cam:{r:12.5,ph:.08}},g=>{
   posG0=g;const ringG=new THREE.Group();ringG.rotation.x=.42;ringG.position.y=.7;g.add(ringG);
-  for(let i=0;i<POSC;i++){const p=panel(2,2.83,(x,w,h)=>poster(x,w,h,i%4),{id:'posteres',slot:i%6,px:700,eo:.3});
+  for(let i=0;i<POSC;i++){const p=panel(2,2.83,(x,w,h)=>poster(x,w,h,i%4),{id:'posteres',slot:i,px:700,eo:.3});
     p.children[0].userData.i=i;p.children[0].material.side=THREE.DoubleSide;posMeshes.push(p.children[0]);posG.push(p);{const cw=canvas(600,800),x=cw.getContext('2d'),r=60;x.save();x.shadowColor='rgba(20,20,30,.4)';x.shadowBlur=34;x.shadowOffsetY=12;x.fillStyle='#f7f6f2';x.beginPath();x.moveTo(40+r,40);x.arcTo(560,40,560,760,r);x.arcTo(560,760,40,760,r);x.arcTo(40,760,40,40,r);x.arcTo(40,40,560,40,r);x.closePath();x.fill();x.restore();x.save();x.shadowColor='rgba(20,20,30,.6)';x.shadowBlur=30;x.shadowOffsetY=10;x.fillStyle='#222';x.fillRect(78,86,444,628);x.restore();const cm=new THREE.Mesh(new THREE.PlaneGeometry(2.7,3.6),new THREE.MeshBasicMaterial({map:mkTex(cw),transparent:true,depthWrite:false,fog:false,side:THREE.DoubleSide}));cm.position.z=-.03;cm.renderOrder=-1;p.add(cm);const dm=new THREE.Mesh(new THREE.PlaneGeometry(2.3,3.2),new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:true,side:THREE.DoubleSide}));dm.position.z=-.06;dm.renderOrder=-5;p.add(dm)}g.add(p)}
   const cap=panel(5,1.1,()=>{},{px:900,eo:0,dw:false});inkMat(cap.children[0].material);ticks.push(()=>{cap.visible=false});/* sin el texto de abajo (nombre y número del póster) */cap.position.set(0,-2.85,4.9);g.add(cap);
   const cc=cap.children[0].material.map.image,cx=cc.getContext('2d');let capI=-1;
@@ -1045,7 +1046,7 @@ station({id:'posteres',az:D(142),R:27,y:1,title:'Pósters conceptuales',text:'Un
     posG.forEach((p,i)=>{let d=((i-posCf)%POSC+POSC*1.5)%POSC-POSC/2;const ph=d*6.2832/POSC,ad=Math.abs(d),sel=Math.max(0,1-ad),ff=(Math.cos(ph)+1)/2;
       const rr=R+1.3*sel,zz=Math.cos(ph)*rr;p.position.set(Math.sin(ph)*rr,.55-zz*.1+Math.sin(t*.6+i)*.03,zz*.92);p.rotation.y=ph*.22;p.scale.setScalar(.82+.4*sel);
       const m=p.children[0].material;m.color.setScalar(sel>0?1:.3+.6*Math.pow(ff,1.4))});
-    const ci=(((Math.round(posCf)%POSC)+POSC)%POSC)%6;if(ci!==capI){capI=ci;drawCap(ci);gl.material.color.set(POSN[ci].c)}
+    const c12=((Math.round(posCf)%POSC)+POSC)%POSC,ci=c12%6;if(c12!==capI){capI=c12;drawCap(ci);gl.material.color.set(POSCOL[c12])}
     gl.material.opacity=.12});
 });
 
@@ -2110,7 +2111,7 @@ function openMg(i,id){id=id||(cur>=0&&ST[cur]&&ST[cur].id);if(id==='campanas'&&i
 window.__mg=openMg;
 let mgDn=null;cv.addEventListener('pointerdown',e=>{mgDn={x:e.clientX,y:e.clientY}});
 cv.addEventListener('pointerup',e=>{if(!mgDn||Math.hypot(e.clientX-mgDn.x,e.clientY-mgDn.y)>6||cur<0||!ST[cur]||!RINGS[ST[cur].id]||pz.classList.contains('on'))return;const h=rayAt(e,RINGS[ST[cur].id].map(o=>o.m));if(h.length)openMg(h[0].object.userData.mg)});
-function openPz(i){galOpen(POSC,k=>(MATERIAL.posteres||[])[k%6],i,posMeshes[i],k=>posPick(k))}/* póster del anillo de Pósters conceptuales */
+function openPz(i){galOpen(POSC,k=>(MATERIAL.posteres||[])[k],i,posMeshes[i],k=>posPick(k))}/* póster del anillo de Pósters conceptuales */
 function closePz(){pz.classList.remove('on');pzv.pause()}
 pz.addEventListener('click',closePz);
 /* flechas: pasan a la imagen anterior / siguiente sin cerrar (y lo de atrás se va acomodando) */
@@ -2151,7 +2152,7 @@ window.__cmpOpen=()=>{cmpOpen=true};window.__pstOpen=()=>{pstOpen=true};window._
 function hitVideo(e){if(!agenciaMesh||cur<0||ST[cur].id!=='agencia'||!agenciaMesh.parent.parent.visible)return false;
   const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,camera);return ray.intersectObject(agenciaMesh).length>0}
 cv.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY}});
-cv.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitVideo(e))openVideo();else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitGav(e))openGav();else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitWeb(e))openWeb();else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitApp(e)>=0)showApp(hitApp(e));else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitJuego(e))openJg();else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitPoster(e)>=0){const pi=hitPoster(e),dF=Math.abs(((pi-posCf)%POSC+POSC*1.5)%POSC-POSC/2);posPick(pi);if(dF>.6){window.__posHold=performance.now()+7000}else{if(pi%6===4)openFuego();else openPz(pi)}}else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6){if(!spTap()){const d=hitPin(e);if(d)selectPin(d)}}dn=null});
+cv.addEventListener('pointerup',e=>{if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitVideo(e))openVideo();else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitGav(e))openGav();else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitWeb(e))openWeb();else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitApp(e)>=0)showApp(hitApp(e));else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitJuego(e))openJg();else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6&&hitPoster(e)>=0){const pi=hitPoster(e),dF=Math.abs(((pi-posCf)%POSC+POSC*1.5)%POSC-POSC/2);posPick(pi);if(dF>.6){window.__posHold=performance.now()+7000}else{if(pi===0)openFuego();else openPz(pi)}}else if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)<6){if(!spTap()){const d=hitPin(e);if(d)selectPin(d)}}dn=null});
 cv.addEventListener('pointermove',e=>{if(e.buttons)return;cv.style.cursor=(hitVideo(e)||hitGav(e)||hitWeb(e)||hitApp(e)>=0||hitJuego(e)||hitPoster(e)>=0||hitPin(e))?'pointer':''});
 
 /* ---------- arranque ---------- */
