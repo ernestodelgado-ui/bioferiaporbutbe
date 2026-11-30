@@ -90,6 +90,12 @@
   #ld.on{opacity:1}
   #fin{position:fixed;top:17vh;left:0;right:0;text-align:center;z-index:10;pointer-events:none;opacity:0;transform:translateY(12px) scale(.98);transition:opacity 1.4s ease,transform 1.4s ease;padding:0 24px}
   #fin.on{opacity:1;transform:none}
+  #qrend{position:fixed;inset:0;z-index:55;background:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.6s ease}
+  #qrend.on{opacity:1;pointer-events:auto;cursor:pointer}
+  #qrend .qrr{display:flex;gap:clamp(40px,12vw,220px);align-items:flex-start;justify-content:center;flex-wrap:wrap;padding:0 24px}
+  #qrend figure{margin:0;text-align:center}
+  #qrend img{display:block;width:clamp(110px,18vw,260px);height:auto;image-rendering:pixelated}
+  #qrend figcaption{margin-top:clamp(18px,2.4vw,34px);font:500 clamp(22px,3.6vw,56px)/1 Inter,sans-serif;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:#16161a}
   #fin b{display:block;font-weight:300;font-size:clamp(28px,5vw,78px);letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;background:linear-gradient(90deg,#FA3710,#FED108,#01DAC7,#2f7bff,#FF0099);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,255,255,.28))}
   #word.rb b{background:linear-gradient(90deg,#FA3710,#FED108,#01DAC7,#2f7bff,#FF0099);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 26px rgba(255,255,255,.32))}
   #word b{display:block;font-weight:400;font-size:clamp(40px,6.2vw,104px);letter-spacing:.26em;padding-left:.26em;color:var(--c);text-shadow:0 0 30px var(--c),0 0 80px var(--c)}
@@ -314,6 +320,7 @@
 <div id="jq"><div class="jqc"><h2>Jugá la app</h2><img alt="QR del juego" src="assets/qr/juego.png"><p>Escaneá el QR con tu celular y probá Catálisis</p><button class="pill" id="jqn">Continuar →</button></div></div>
 <div id="wqr"><img src="assets/qr/web.png" alt="QR de la web"><b>Entrá a la web</b><span>Escaneá el QR con tu celular</span></div>
 <div id="fin"><b>Activemos el cambio</b></div>
+<div id="qrend"><div class="qrr"><figure><img src="assets/qr/fin-web.svg" alt="QR de la web"><figcaption>Web</figcaption></figure><figure><img src="assets/qr/fin-app.svg" alt="QR de la app"><figcaption>App</figcaption></figure><figure><img src="assets/qr/fin-juego.svg" alt="QR del juego"><figcaption>Juego</figcaption></figure></div></div>
 <div id="cap" class="abs"><div class="n"></div><h2></h2><p></p></div>
 <button class="pill ghost" id="thm" aria-label="Cambiar entre modo claro y oscuro"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
 <button class="pill" id="apstop">Detener animación</button>
@@ -771,7 +778,8 @@ window.__seed=(a,b,c,d,e)=>{scrIdx=e===undefined?-1:e;seedStep=a;seedWord=b;catS
 /* "Siguiente" / flecha en el centro: avanza o retrocede un tiempo; cuando ya nació la forma, "Siguiente" pasa a la estación que sigue */
 /* final: después del juego, un clic vuelve al centro con la forma y las luces de las estaciones giran a su alrededor; otro clic lleva al cierre */
 const finEl=document.getElementById('fin');let endScr=false;
-function endOff(){endScr=false;finEl.classList.remove('on');const fb=finEl.querySelector('b');if(fb)fb.textContent='Activemos el cambio'}
+const qrEnd=document.getElementById('qrend');qrEnd.addEventListener('click',()=>{if(endScr)seedAdvance(1)});
+function endOff(){endScr=false;finEl.classList.remove('on');qrEnd.classList.remove('on');const fb=finEl.querySelector('b');if(fb)fb.textContent='Activemos el cambio'}
 /* después de Gracias: video de la publicidad de Bioferia en pantalla completa (se enciende y se apaga como la tele del inicio); al terminar, el centro con las luces y 'Activemos el cambio' */
 let finalVid=false;
 /* música de fondo, suave: arranca cuando termina el video de Capitán Planeta, sigue en loop por las estaciones y se apaga sola en el juego (y no vuelve en el cierre) */
@@ -802,7 +810,7 @@ function finalOff(){if(!finalVid||fOff)return;fOff=true;if(fsFade){fvv.pause();f
   setTimeout(()=>{fvv.style.display='none';dotEl.classList.add('on')},820);
   setTimeout(()=>{fvEl.style.opacity=0;setTimeout(()=>{fvEl.style.display='none';fvv.removeAttribute('src');fvv.load()},700);setTimeout(()=>dotEl.classList.remove('on'),900);finalVid=false;fOff=false;const dn2=fsDone;fsDone=null;if(dn2)dn2();else showEndScreen()},1500)}
 fvv.addEventListener('ended',finalOff);fvv.addEventListener('error',()=>{if(finalVid)finalOff()});fvSkip.onclick=finalOff;addEventListener('keydown',e=>{if(e.key==='Escape'&&finalVid)finalOff()});
-function showEndScreen(){endScr=true;noCapSeed=true;seqOn=false;seedStep=2;seedWord=-1;catStep=0;elStep=0;seedMergeT0=tNow-10;seedFlameT0=tNow-10;wordEl.classList.remove('on');go(seedIdx);next.textContent='Volver a empezar ↺';const fb=finEl.querySelector('b');fb.textContent='Gracias';/* primero Gracias; después, Activemos el cambio */setTimeout(()=>{if(endScr&&cur===seedIdx)finEl.classList.add('on')},2200);setTimeout(()=>{if(endScr)finEl.classList.remove('on')},6200);setTimeout(()=>{if(endScr&&cur===seedIdx){fb.textContent='Activemos el cambio';finEl.classList.add('on')}},7900)}
+function showEndScreen(){endScr=true;noCapSeed=true;seqOn=false;seedStep=2;seedWord=-1;catStep=0;elStep=0;seedMergeT0=tNow-10;seedFlameT0=tNow-10;wordEl.classList.remove('on');go(seedIdx);next.textContent='Volver a empezar ↺';const fb=finEl.querySelector('b');fb.textContent='Gracias';/* primero Gracias; después, Activemos el cambio */setTimeout(()=>{if(endScr&&cur===seedIdx)finEl.classList.add('on')},2200);setTimeout(()=>{if(endScr)finEl.classList.remove('on')},6200);setTimeout(()=>{if(endScr&&cur===seedIdx){fb.textContent='Activemos el cambio';finEl.classList.add('on')}},7900);setTimeout(()=>{if(endScr&&cur===seedIdx)finEl.classList.remove('on')},12600);setTimeout(()=>{if(endScr&&cur===seedIdx)qrEnd.classList.add('on')},13600)}
 function seedAdvance(dir){if(!started)return false;if(window.__tvOn)return true;
   if(spStep(dir))return true;
   {if(window.__OPEN&&window.__OPEN.on)return true;const D=window.__DESC;if(D&&['born','hold','return','unborn'].includes(D.mode)){if(dir>0){if(D.mode==='hold')D.startScroll();else if(D.mode==='return')D.unborn()}return true}}
