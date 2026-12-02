@@ -1490,9 +1490,9 @@ window.EXP_ITEMS=[['Cuponera','cuponera'],['Colgantes','colgantes'],['Entrada','
 station({id:'experiencia',az:D(150),R:27,y:.5,title:'Del concepto a la experiencia',text:'Las piezas que llevan el concepto al evento: cuponera, colgantes, entrada, invitación y pulseras. Tocá una para verla en grande.',cam:{r:13.5,ph:.05}},g=>{
   const row=new THREE.Group();row.position.y=.2;g.add(row);const cards=RINGS['experiencia']=[];const CW=900,CH=720,PW=3.6,N=EXP_ITEMS.length;
   EXP_ITEMS.forEach((it,i)=>{const cv=canvas(CW,CH),x=cv.getContext('2d'),mat=new THREE.MeshBasicMaterial({map:mkTex(cv),transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,fog:false}),m=new THREE.Mesh(new THREE.PlaneGeometry(PW,PW*CH/CW),mat);m.userData.rg='experiencia';m.userData.mg=i;m.renderOrder=3;row.add(m);
-    const im=new Image();im.onload=()=>{x.clearRect(0,0,CW,CH);const k=Math.min((CW-70)/im.width,(CH-70)/im.height),iw=im.width*k,ih=im.height*k,ix=(CW-iw)/2,iy=(CH-ih)/2;x.save();x.shadowColor='rgba(10,10,20,.4)';x.shadowBlur=28;x.shadowOffsetY=12;x.drawImage(im,ix,iy,iw,ih);x.restore();mat.map.needsUpdate=true};im.src=it.src;
+    const im=new Image();im.onload=()=>{x.clearRect(0,0,CW,CH);const cx=26,cy=22,cw=CW-52,ch=CH-52,r=44;x.save();x.shadowColor='rgba(10,10,20,.35)';x.shadowBlur=30;x.shadowOffsetY=12;x.beginPath();x.moveTo(cx+r,cy);x.arcTo(cx+cw,cy,cx+cw,cy+ch,r);x.arcTo(cx+cw,cy+ch,cx,cy+ch,r);x.arcTo(cx,cy+ch,cx,cy,r);x.arcTo(cx,cy,cx+cw,cy,r);x.closePath();x.fillStyle='#efeeea';x.fill();x.restore();const k=Math.min((cw-56)/im.width,(ch-56)/im.height),iw=im.width*k,ih=im.height*k;x.drawImage(im,cx+(cw-iw)/2,cy+(ch-ih)/2,iw,ih);mat.map.needsUpdate=true};im.src=it.src;
     cards.push({m,i,mat})});
-  ticks.push(()=>{const wide=camera.aspect>1.15,SP=PW*.96,PH=PW*CH/CW;cards.forEach(o=>{const i=o.i,c=i%3,rw=Math.floor(i/3);const px=(c-(i>=3?.5:1))*SP,py=(.5-rw)*PH*.92;o.m.position.set(px,py,0)})});
+  ticks.push(()=>{const wide=camera.aspect>1.15,SP=PW*.96,PH=PW*CH/CW;cards.forEach(o=>{const i=o.i,c=i%3,rw=Math.floor(i/3);const px=(c-(i>=3?.5:1))*SP,py=(.5-rw)*PH*.97;o.m.position.set(px,py,0)})});
   const gl=glow('#ff3aa8',10,.04);gl.position.set(0,-1.8,-.8);g.add(gl)});
 
 /* 12 Indumentaria de staff */
@@ -2093,7 +2093,7 @@ document.getElementById('jqn').onclick=()=>jqOff(false);
 jq.addEventListener('wheel',e=>{e.preventDefault();const n=performance.now();if(n<jqLock)return;if(Math.abs(e.deltaY)>12){jqLock=n+900;jqOff(e.deltaY<0)}},{passive:false});
 {let ty=null;jq.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});jq.addEventListener('touchend',e=>{if(ty===null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(d)>40)jqOff(d<0)},{passive:true})}
 addEventListener('keydown',e=>{if(!jq.classList.contains('on'))return;const nx=['ArrowDown','PageDown','ArrowRight',' ','Enter'],pv=['ArrowUp','PageUp','ArrowLeft'];if(nx.includes(e.key)||pv.includes(e.key)){e.preventDefault();e.stopImmediatePropagation();jqOff(pv.includes(e.key))}},true);
-ticks.push(()=>{const D=window.__DESC;const on=cur>=0&&!!ST[cur]&&ST[cur].id==='juego'&&D&&D.mode==='scroll';if(!on){jqDone=false;return}if(!jqDone&&ST[cur].vis>.85&&!jq.classList.contains('on')&&!jg.classList.contains('on'))jq.classList.add('on')});
+ticks.push(()=>{const D=window.__DESC;const on=cur>=0&&!!ST[cur]&&ST[cur].id==='juego'&&D&&D.mode==='scroll';if(!on){jqDone=false;return}if(!jqDone&&ST[cur].vis>.04&&!jq.classList.contains('on')&&!jg.classList.contains('on'))jq.classList.add('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(jg.classList.contains('on')){closeJg(true);e.stopPropagation()}else if(jq.classList.contains('on')){jqOff(false);e.stopPropagation()}}},true);
 ticks.push(()=>{if((jg.classList.contains('on')||jq.classList.contains('on'))&&(cur<0||!ST[cur]||ST[cur].id!=='juego')){jg.classList.remove('on');jq.classList.remove('on')}});
 window.__jg=openJg;
