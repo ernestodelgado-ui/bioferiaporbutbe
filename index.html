@@ -1487,12 +1487,13 @@ station({id:'campanas',az:D(165),R:27,y:.2,title:'Campañas',text:'Los afiches d
 
 /* DEL CONCEPTO A LA EXPERIENCIA: las piezas que llevan el concepto al recorrido del evento, una al lado de otra; al tocar una se ve grande y con las flechas se pasa de a una */
 window.EXP_ITEMS=[['Cuponera','cuponera'],['Colgantes','colgantes'],['Entrada','entrada'],['Invitación','invitacion'],['Pulseras','pulseras']].map(a=>({n:a[0],src:'assets/experiencia/'+a[1]+'.webp'}));
-station({id:'experiencia',az:D(150),R:27,y:.5,title:'Del concepto a la experiencia',text:'Las piezas que llevan el concepto al evento: cuponera, colgantes, entrada, invitación y pulseras. Tocá una para verla en grande.',cam:{r:9.8,ph:.05}},g=>{
-  const row=new THREE.Group();row.position.y=.2;g.add(row);const cards=RINGS['experiencia']=[];const CW=900,CH=720,PW=3.6,N=EXP_ITEMS.length;
+station({id:'experiencia',az:D(150),R:27,y:.5,title:'Del concepto a la experiencia',text:'Las piezas que llevan el concepto al evento: cuponera, colgantes, entrada, invitación y pulseras. Tocá una para verla en grande.',cam:{r:9.5,ph:.06}},g=>{
+  const row=new THREE.Group();row.position.y=.2;g.add(row);const cards=RINGS['experiencia']=[];const CW=900,CH=720,PW=3.4,N=EXP_ITEMS.length;
   EXP_ITEMS.forEach((it,i)=>{const cv=canvas(CW,CH),x=cv.getContext('2d'),mat=new THREE.MeshBasicMaterial({map:mkTex(cv),transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,fog:false}),m=new THREE.Mesh(new THREE.PlaneGeometry(PW,PW*CH/CW),mat);m.userData.rg='experiencia';m.userData.mg=i;m.renderOrder=3;row.add(m);
     const im=new Image();im.onload=()=>{x.clearRect(0,0,CW,CH);const cx=26,cy=22,cw=CW-52,ch=CH-52,r=44;x.save();x.shadowColor='rgba(10,10,20,.35)';x.shadowBlur=30;x.shadowOffsetY=12;x.beginPath();x.moveTo(cx+r,cy);x.arcTo(cx+cw,cy,cx+cw,cy+ch,r);x.arcTo(cx+cw,cy+ch,cx,cy+ch,r);x.arcTo(cx,cy+ch,cx,cy,r);x.arcTo(cx,cy,cx+cw,cy,r);x.closePath();x.fillStyle='#efeeea';x.fill();x.restore();const k=Math.min((cw-56)/im.width,(ch-56)/im.height),iw=im.width*k,ih=im.height*k;x.drawImage(im,cx+(cw-iw)/2,cy+(ch-ih)/2,iw,ih);mat.map.needsUpdate=true};im.src=it.src;
     cards.push({m,i,mat})});
-  ticks.push(()=>{const wide=camera.aspect>1.15,SP=PW*.96,PH=PW*CH/CW;cards.forEach(o=>{const i=o.i,c=i%3,rw=Math.floor(i/3);const px=(c-(i>=3?.5:1))*SP,py=(.5-rw)*PH*.97;o.m.position.set(px,py,0)})});
+  let ang=0,lt=0;/* carrusel: las cards giran en un anillo; la de adelante se ve más grande */
+  ticks.push(t=>{const dt=Math.min(.1,Math.max(0,t-lt));lt=t;const here=cur>=0&&!!ST[cur]&&ST[cur].id==='experiencia';if(here&&!pz.classList.contains('on'))ang+=dt*.26;cards.forEach(o=>{const th=ang+o.i/N*Math.PI*2,sx=Math.sin(th),cz=Math.cos(th);o.m.position.set(sx*5.2,Math.sin(t*.8+o.i)*.06+cz*.1,cz*2.4);const fr=cz>0;o.m.renderOrder=fr?5:2;o.m.rotation.y=-sx*.45;o.m.scale.setScalar(.8+.2*(cz+1)/2);o.mat.color.setScalar(fr?1:.72)})});
   const gl=glow('#ff3aa8',10,.04);gl.position.set(0,-1.8,-.8);g.add(gl)});
 
 /* 12 Indumentaria de staff */
