@@ -318,7 +318,6 @@
 <div id="jg"><div class="jgb"><div id="jgs"><img id="jgi" alt="Catálisis"><div class="jgt"><span class="jgn"></span><h3></h3><p></p></div></div><iframe title="Catálisis" allow="autoplay; fullscreen; microphone"></iframe></div>
 <div class="jgbar"><button class="pill ghost" id="jgp">←</button><button class="pill ghost" id="jgnx">→</button><button class="pill" id="jgl">Jugar en vivo</button><button class="pill ghost" id="jgx">Terminar ✓</button></div></div>
 <div id="jq"><div class="jqc"><h2>Jugá la app</h2><img alt="QR del juego" src="assets/qr/juego.png"><p>Escaneá el QR con tu celular y probá Catálisis</p><button class="pill" id="jqn">Continuar →</button></div></div>
-<div id="wqr"><img src="assets/qr/web.png" alt="QR de la web"><b>Entrá a la web</b><span>Escaneá el QR con tu celular</span></div>
 <div id="fin"><b>Activemos el cambio</b></div>
 <div id="qrend"><div class="qrr"><figure><img src="assets/qr/fin-web.svg" alt="QR de la web"><figcaption>Web</figcaption></figure><figure><img src="assets/qr/fin-app.svg" alt="QR de la app"><figcaption>App</figcaption></figure><figure><img src="assets/qr/fin-juego.svg" alt="QR del juego"><figcaption>Juego</figcaption></figure></div></div>
 <div id="cap" class="abs"><div class="n"></div><h2></h2><p></p></div>
@@ -1275,8 +1274,8 @@ station({id:'marketing',az:D(202),R:27,y:1.4,title:'Marketing y redes',text:'Ins
     redG.forEach(r=>{const k=1-Math.max(igP,tkP,ytP,mvP);r.visible=k>.02;r.scale.setScalar((r.userData.s||2.7)*Math.max(.01,k))})}});
 
 /* 8 Web */
-station({id:'web',az:D(232),R:27,y:0,title:'Página web',text:'Ideas que cultivan futuros: el hogar digital del proyecto, con la misma luz y el mismo lenguaje de la semilla. Tocá la pantalla para navegarla.',cam:{r:11.2,ph:.06}},g=>{
-  const s=panel(10.2,10.2*992/1897,(x,w,h)=>{x.fillStyle='#0b0b0e';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font=`400 ${h*.035}px Inter`;spaced(x,'BIOFERIA',w*.04,h*.09,w*.006);
+station({id:'web',az:D(232),R:27,y:0,title:'Página web',text:'Ideas que cultivan futuros: el hogar digital del proyecto, con la misma luz y el mismo lenguaje de la semilla. Tocá la pantalla para navegarla.',cam:{r:12.6,ph:.06}},g=>{
+  const s=panel(13.2,13.2*992/1897,(x,w,h)=>{x.fillStyle='#0b0b0e';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font=`400 ${h*.035}px Inter`;spaced(x,'BIOFERIA',w*.04,h*.09,w*.006);
     x.fillStyle='rgba(255,255,255,.6)';x.font=`400 ${h*.026}px Inter`;spaced(x,'PROYECTO   EXPLORA   RECURSOS',w*.62,h*.09,w*.004);x.strokeStyle='rgba(255,255,255,.12)';x.beginPath();x.moveTo(0,h*.14);x.lineTo(w,h*.14);x.stroke();
     x.save();x.beginPath();x.rect(w*.45,h*.14,w*.55,h*.86);x.clip();const cx=w*.76,cy=h*.62,R=h*.52;let g1=x.createLinearGradient(cx-R,cy+R,cx+R,cy-R);g1.addColorStop(0,'#ff6a1a');g1.addColorStop(.5,'#d9288f');g1.addColorStop(1,'#2F5BFF');
     x.fillStyle=g1;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.fillStyle='#0b0b0e';x.beginPath();x.arc(cx+R*.35,cy-R*.3,R*.85,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3;x.beginPath();x.arc(cx,cy,R,.3,3.2);x.stroke();x.restore();
@@ -2074,8 +2073,8 @@ document.getElementById('jgp').onclick=()=>{jgLive(false);jgShow(jgK-1)};documen
 function jgFit(){const b=jg.querySelector('.jgb'),k=b.clientWidth/1024;jgf.style.transform='scale('+k+')'}
 addEventListener('resize',jgFit);
 function openJg(){jgShow(0);jg.classList.add('on');jgLive(true);jgFit();setTimeout(jgFit,450)}/* abre directo la app en vivo, con medidas de tablet (1024x768) escaladas al marco */
-function closeJg(toQR){jg.classList.remove('on','live');try{jgf.removeAttribute('src');jgf.src='about:blank';jgf.removeAttribute('src')}catch(e){}if(toQR!==false)jq.classList.add('on')}
-document.getElementById('jgx').onclick=()=>closeJg(true);
+function closeJg(toQR){jg.classList.remove('on','live');try{jgf.removeAttribute('src');jgf.src='about:blank';jgf.removeAttribute('src')}catch(e){}}/* ya no hay pantalla de QR del juego */
+document.getElementById('jgx').onclick=()=>{closeJg(false);bgm2L=true;/* Terminar: sin QR, pasa directo a lo que sigue y arranca el segundo tema */if(window.__DESC&&window.__DESC.on){window.__DESC.exit();return}setTimeout(()=>document.getElementById('next').click(),250)};
 jg.addEventListener('pointerdown',e=>{if(e.target===jg)closeJg(true)});
 document.getElementById('jqn').onclick=()=>{jq.classList.remove('on');if(window.__DESC&&window.__DESC.on){window.__DESC.exit();return}setTimeout(()=>document.getElementById('next').click(),250)};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(jg.classList.contains('on')){closeJg(true);e.stopPropagation()}else if(jq.classList.contains('on')){jq.classList.remove('on');e.stopPropagation()}}},true);
@@ -2335,7 +2334,6 @@ async function apRun(){
 }
 window.__apStart=()=>{if(AP.on)return;AP.on=true;AP.tok++;window.__apOn=true;apStopBtn.classList.add('on');apRun().catch(e=>{if(e!=='stop'){console.error('auto',e);apStop('error')}})};
 window.__apStop=apStop;window.__apCfg=AP;
-ticks.push(()=>{const on=cur>=0&&!!ST[cur]&&ST[cur].id==='web'&&!wv.classList.contains('on');document.getElementById('wqr').classList.toggle('on',on)/* el QR se esconde cuando se abre la pantalla grande de la web */});
 window.__go=go;window.__dbg={ticks,renderer,scene,ST,seedG,U,selectPin,closeInfo,setMapMode,get mapPD(){return mapPD},get cur(){return cur},get step(){return [seedStep,seedWord,catStep,elStep,scrIdx,finale,endScr].join()}};
 {
 /* ============================================================
