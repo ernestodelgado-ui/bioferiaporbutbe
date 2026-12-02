@@ -359,7 +359,7 @@ const MATERIAL = {
   agencia:   [/^(localhost|127.)/.test(location.hostname)?'media/concepto-web.mp4':'media/concepto-web.webm'],       // 0: video del concepto Bioferia (estación 1)
   pictos:    [null,null,null,null,null,null,null],
   espacios:  [null],                       // 0: panel de lámina
-  posteres:  ['assets/posters/fuego.jpg','assets/posters/n_rojo.webp','assets/posters/aire.png','assets/posters/n_cian.webp','assets/posters/n_mariposa.webp','assets/posters/n_blanco.webp','assets/posters/agua.png','assets/posters/tierra.png','assets/posters/n_conectar.webp','assets/posters/n_grises.webp','assets/posters/n_libelula.webp','assets/posters/celebrar1.png'],/* los 12 del anillo, en este orden (el 1.º es el de fuego, que abre su video) */
+  posteres:  ['assets/posters/fuego.jpg','assets/posters/n_rojo.webp','assets/posters/d_invitacion.webp','assets/posters/aire.png','assets/posters/n_cian.webp','assets/posters/d_entrada.webp','assets/posters/n_mariposa.webp','assets/posters/n_blanco.webp','assets/posters/d_colgantes.webp','assets/posters/agua.png','assets/posters/tierra.png','assets/posters/d_cuponera.webp','assets/posters/n_conectar.webp','assets/posters/n_grises.webp','assets/posters/d_pulseras.webp','assets/posters/n_libelula.webp','assets/posters/celebrar1.png'],/* los 17 del anillo (12 pósters + invitación, entrada, colgantes, cuponera y pulseras intercalados); el 1.º es el de fuego, que abre su video */
   editorial: [null,null,null,null,null,null,null],  // 0 portada, 1-2 doble página, 3-6 folleto
   marketing: [null,null,null,null],
   web:       ['media/web-home.webp'],                       // 0: captura de la web
@@ -728,7 +728,7 @@ let elLt=0;ticks.push(t=>{const dt=Math.min(.1,Math.max(0,t-elLt));elLt=t;update
    Se ve una sola imagen por lado, grande y quieta, y cada unos segundos pasa a la siguiente con un fundido suave (cada lado desfasado). En este paso la cámara se aleja un poco para que queden separados de la forma. */
 const CR_SETS=[
   {x:-4.3,box:[2.9,4.0],off:0,files:['01.jpg','02.png','03.jpg','04.jpg'].map(f=>'assets/centro/izquierda/'+f)},
-  {x:4.3,box:[3.9,4.0],off:1.5,files:['01.png','n02.webp','n03.webp','n04.webp','n05.webp'].map(f=>'assets/centro/derecha/'+f)}/* 01 invitación · 02 entrada · 03 colgantes · 04 cuponera · 05 pulseras */
+  {x:4.3,box:[3.9,4.0],off:1.5,files:['s1.webp','s2.webp','s3.webp','s4.webp','s5.webp'].map(f=>'assets/centro/derecha/'+f)}/* 5 láminas de elementos (agua, tierra, aire, fuego, corazón); las piezas (invitación, entrada, colgantes, cuponera y pulseras) pasaron al anillo de Pósters */
 ];
 const CR_HOLD=2.2,CR_FADE=.9,CR_CAM=12,CR_AREA=10.2;/* CR_AREA: área de cada imagen en pantalla (las apaisadas y las verticales se ven del mismo tamaño) */
 const crGroup=new THREE.Group();scene.add(crGroup);
@@ -1029,9 +1029,9 @@ station({id:'espacios',az:D(112),R:27,y:-.6,title:'Espacios 3D',text:'El predio 
   espG=g;const gl=glow('#8fd0d8',10,.1);gl.position.y=-1.5;g.add(gl)});
 
 /* 5 Pósters */
-const POSCOL=['#FA3710','#FA3710','#FA3710','#01DAC7','#01DAC7','#01DAC7','#005BFC','#FED108','#FA3710','#01DAC7','#01DAC7','#FF0099'];/* luz del piso según el póster */
+const POSCOL=['#FA3710','#FA3710','#FF0099','#FA3710','#01DAC7','#FED108','#01DAC7','#01DAC7','#01DAC7','#005BFC','#FED108','#FF0099','#FA3710','#01DAC7','#FF0099','#01DAC7','#FF0099'];/* luz del piso según el póster */
 const POSN=[{n:'Agua',v:'Transformar',c:'#005BFC'},{n:'Aire',v:'Conectar',c:'#01DAC7'},{n:'Corazón',v:'Celebrar',c:'#FF0099'},{n:'Corazón',v:'Celebrar',c:'#FF0099'},{n:'Fuego',v:'Hacer',c:'#FA3710'},{n:'Tierra',v:'Cuidar',c:'#FED108'}];
-const POSC=12,posMeshes=[],posG=[];let posG0=null,posCf=0,posCt=0;
+const POSC=17,posMeshes=[],posG=[];let posG0=null,posCf=0,posCt=0;
 /* carrusel de pósters: anillo que gira; el póster elegido sale al frente */
 station({id:'posteres',az:D(142),R:27,y:1,title:'Pósters conceptuales',text:'Un anillo de piezas que traducen los elementos en color y forma.\nArrastrá para girarlo y tocá un póster para traerlo al frente.',cam:{r:12.5,ph:.08}},g=>{
   posG0=g;const ringG=new THREE.Group();ringG.rotation.x=.42;ringG.position.y=.7;g.add(ringG);
@@ -1047,7 +1047,7 @@ station({id:'posteres',az:D(142),R:27,y:1,title:'Pósters conceptuales',text:'Un
   const ringPts=[];for(let k=0;k<=160;k++){const q=k/160*6.283;ringPts.push(new V3(Math.cos(q)*3.5,-1.62,Math.sin(q)*3.5))}
   g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ringPts),new THREE.LineBasicMaterial({color:'#fff',transparent:true,opacity:.28})));
   const gl=glow('#ffffff',9,.1);gl.position.set(0,-1.6,0);g.add(gl);
-  let lt=0;const R=5.8;
+  let lt=0;const R=7.4;
   ticks.push(t=>{const dt=Math.min(.1,Math.max(0,t-lt));lt=t;
     if(!posDrag){if(cur>=0&&ST[cur]&&ST[cur].id==="posteres"&&!pz.classList.contains("on")&&performance.now()>(window.__posHold||0))posCt-=dt*.3;posCf+=(posCt-posCf)*(1-Math.exp(-dt*5))}
     posG.forEach((p,i)=>{let d=((i-posCf)%POSC+POSC*1.5)%POSC-POSC/2;const ph=d*6.2832/POSC,ad=Math.abs(d),sel=Math.max(0,1-ad),ff=(Math.cos(ph)+1)/2;
