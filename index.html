@@ -7,8 +7,8 @@
    primero las prendas de staff y después las de la estación donde estás y las que siguen en el recorrido, de a pocas por vez. */
 (function(){
   const D=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(!D||!D.set)return;
-  const ORDER=['seed','agencia','posteres','graficas','campanas','editorial','pictos','senaletica','espacios','staff','merch','marketing','web','app','juego','cierre'];
-  const GRP=[[['assets/staff/'],'staff'],[['assets/merch/'],'merch'],[['assets/posters/'],'posteres'],[['assets/campana/','assets/diptico/','assets/triptico/','assets/complejo/','assets/revista/'],'editorial'],[['assets/pictos/'],'pictos'],[['assets/graficas/','assets/stands/','assets/telas/','assets/mapa3d/','assets/mapa/'],'espacios'],[['assets/instagram/'],'marketing'],[['media/web-home'],'web'],[['assets/app/'],'app'],[['assets/juego/'],'juego'],[['assets/centro/'],'seed'],[['logo-butbe'],'cierre']];
+  const ORDER=['seed','agencia','posteres','experiencia','graficas','campanas','editorial','pictos','senaletica','espacios','staff','merch','marketing','web','app','juego','cierre'];
+  const GRP=[[['assets/staff/'],'staff'],[['assets/merch/'],'merch'],[['assets/posters/'],'posteres'],[['assets/campana/','assets/diptico/','assets/triptico/','assets/complejo/','assets/revista/'],'editorial'],[['assets/pictos/'],'pictos'],[['assets/graficas/','assets/stands/','assets/telas/','assets/mapa3d/','assets/mapa/'],'espacios'],[['assets/instagram/'],'marketing'],[['media/web-home'],'web'],[['assets/app/'],'app'],[['assets/juego/'],'juego'],[['assets/centro/'],'seed'],[['assets/experiencia/'],'experiencia'],[['logo-butbe'],'cierre']];
   const Q=[];let active=0,released=false;const MAXC=3;
   const grp=u=>{for(const [r,g] of GRP)if(r.some(k=>u.indexOf(k)>=0))return g;return null};
   const curId=()=>{try{return window.__curSt?window.__curSt():null}catch(e){return null}};
@@ -359,7 +359,7 @@ const MATERIAL = {
   agencia:   [/^(localhost|127.)/.test(location.hostname)?'media/concepto-web.mp4':'media/concepto-web.webm'],       // 0: video del concepto Bioferia (estación 1)
   pictos:    [null,null,null,null,null,null,null],
   espacios:  [null],                       // 0: panel de lámina
-  posteres:  ['assets/posters/fuego.jpg','assets/posters/n_rojo.webp','assets/posters/d_invitacion.webp','assets/posters/aire.png','assets/posters/p_centro1.webp','assets/posters/n_cian.webp','assets/posters/d_entrada.webp','assets/posters/n_mariposa.webp','assets/posters/p_centro2.webp','assets/posters/n_blanco.webp','assets/posters/d_colgantes.webp','assets/posters/agua.png','assets/posters/tierra.png','assets/posters/p_centro3.webp','assets/posters/d_cuponera.webp','assets/posters/n_conectar.webp','assets/posters/n_grises.webp','assets/posters/p_centro4.webp','assets/posters/d_pulseras.webp','assets/posters/n_libelula.webp','assets/posters/celebrar1.png'],/* los 21 del anillo (12 pósters + invitación, entrada, colgantes, cuponera, pulseras y 4 pósters del centro, intercalados); el 1.º es el de fuego, que abre su video */
+  posteres:  ['assets/posters/fuego.jpg','assets/posters/n_rojo.webp','assets/posters/aire.png','assets/posters/p_centro1.webp','assets/posters/n_cian.webp','assets/posters/n_mariposa.webp','assets/posters/p_centro2.webp','assets/posters/n_blanco.webp','assets/posters/agua.png','assets/posters/tierra.png','assets/posters/p_centro3.webp','assets/posters/n_conectar.webp','assets/posters/n_grises.webp','assets/posters/p_centro4.webp','assets/posters/n_libelula.webp','assets/posters/celebrar1.png'],/* los 16 del anillo (12 pósters + 4 del centro, intercalados); el 1.º es el de fuego, que abre su video */
   editorial: [null,null,null,null,null,null,null],  // 0 portada, 1-2 doble página, 3-6 folleto
   marketing: [null,null,null,null],
   web:       ['media/web-home.webp'],                       // 0: captura de la web
@@ -1029,11 +1029,11 @@ station({id:'espacios',az:D(112),R:27,y:-.6,title:'Espacios 3D',text:'El predio 
   espG=g;const gl=glow('#8fd0d8',10,.1);gl.position.y=-1.5;g.add(gl)});
 
 /* 5 Pósters */
-const POSCOL=['#FA3710','#FA3710','#FF0099','#FA3710','#01DAC7','#01DAC7','#FED108','#01DAC7','#FA3710','#01DAC7','#01DAC7','#005BFC','#FED108','#FF0099','#FA3710','#01DAC7','#01DAC7','#FED108','#FF0099','#01DAC7','#FF0099'];/* luz del piso según el póster */
+const POSCOL=['#FA3710','#FA3710','#FA3710','#01DAC7','#01DAC7','#01DAC7','#FA3710','#01DAC7','#005BFC','#FED108','#01DAC7','#FA3710','#01DAC7','#FED108','#01DAC7','#FF0099'];/* luz del piso según el póster */
 const POSN=[{n:'Agua',v:'Transformar',c:'#005BFC'},{n:'Aire',v:'Conectar',c:'#01DAC7'},{n:'Corazón',v:'Celebrar',c:'#FF0099'},{n:'Corazón',v:'Celebrar',c:'#FF0099'},{n:'Fuego',v:'Hacer',c:'#FA3710'},{n:'Tierra',v:'Cuidar',c:'#FED108'}];
-const POSC=21,posMeshes=[],posG=[];let posG0=null,posCf=0,posCt=0;
+const POSC=16,posMeshes=[],posG=[];let posG0=null,posCf=0,posCt=0;
 /* carrusel de pósters: anillo que gira; el póster elegido sale al frente */
-station({id:'posteres',az:D(142),R:27,y:1,title:'Pósters conceptuales',text:'Un anillo de piezas que traducen los elementos en color y forma.\nArrastrá para girarlo y tocá un póster para traerlo al frente.',cam:{r:13.6,ph:.08}},g=>{
+station({id:'posteres',az:D(142),R:27,y:1,title:'Pósters conceptuales',text:'Un anillo de piezas que traducen los elementos en color y forma.\nArrastrá para girarlo y tocá un póster para traerlo al frente.',cam:{r:13,ph:.08}},g=>{
   posG0=g;const ringG=new THREE.Group();ringG.rotation.x=.42;ringG.position.y=.7;g.add(ringG);
   for(let i=0;i<POSC;i++){const p=panel(2,2.83,(x,w,h)=>poster(x,w,h,i%4),{id:'posteres',slot:i,px:700,eo:.3});
     p.children[0].userData.i=i;p.children[0].material.side=THREE.DoubleSide;posMeshes.push(p.children[0]);posG.push(p);{const cw=canvas(600,800),x=cw.getContext('2d'),r=60;x.save();x.shadowColor='rgba(20,20,30,.4)';x.shadowBlur=34;x.shadowOffsetY=12;x.fillStyle='#f7f6f2';x.beginPath();x.moveTo(40+r,40);x.arcTo(560,40,560,760,r);x.arcTo(560,760,40,760,r);x.arcTo(40,760,40,40,r);x.arcTo(40,40,560,40,r);x.closePath();x.fill();x.restore();x.save();x.shadowColor='rgba(20,20,30,.6)';x.shadowBlur=30;x.shadowOffsetY=10;x.fillStyle='#222';x.fillRect(78,86,444,628);x.restore();const cm=new THREE.Mesh(new THREE.PlaneGeometry(2.7,3.6),new THREE.MeshBasicMaterial({map:mkTex(cw),transparent:true,depthWrite:false,fog:false,side:THREE.DoubleSide}));cm.position.z=-.03;cm.renderOrder=-1;p.add(cm);const dm=new THREE.Mesh(new THREE.PlaneGeometry(2.3,3.2),new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:true,side:THREE.DoubleSide}));dm.position.z=-.06;dm.renderOrder=-5;p.add(dm)}g.add(p)}
@@ -1047,7 +1047,7 @@ station({id:'posteres',az:D(142),R:27,y:1,title:'Pósters conceptuales',text:'Un
   const ringPts=[];for(let k=0;k<=160;k++){const q=k/160*6.283;ringPts.push(new V3(Math.cos(q)*3.5,-1.62,Math.sin(q)*3.5))}
   g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ringPts),new THREE.LineBasicMaterial({color:'#fff',transparent:true,opacity:.28})));
   const gl=glow('#ffffff',9,.1);gl.position.set(0,-1.6,0);g.add(gl);
-  let lt=0;const R=8.6;
+  let lt=0;const R=7.2;
   ticks.push(t=>{const dt=Math.min(.1,Math.max(0,t-lt));lt=t;
     if(!posDrag){if(cur>=0&&ST[cur]&&ST[cur].id==="posteres"&&!pz.classList.contains("on")&&performance.now()>(window.__posHold||0))posCt-=dt*.3;posCf+=(posCt-posCf)*(1-Math.exp(-dt*5))}
     posG.forEach((p,i)=>{let d=((i-posCf)%POSC+POSC*1.5)%POSC-POSC/2;const ph=d*6.2832/POSC,ad=Math.abs(d),sel=Math.max(0,1-ad),ff=(Math.cos(ph)+1)/2;
@@ -1485,6 +1485,16 @@ station({id:'campanas',az:D(165),R:27,y:.2,title:'Campañas',text:'Los afiches d
   ticks.push(()=>{const wide=camera.aspect>1.15,SP=PW*.98;cards.forEach(o=>{const i=o.i;let px,py;if(wide){px=(i-(N-1)/2)*SP;py=0}else{const c=i%3,rw=Math.floor(i/3);px=(c-1)*SP;py=(.5-rw)*PW*1.5}o.m.position.set(px,py,0)})});
   const gl=glow('#ff3aa8',10,.04);gl.position.set(0,-1.8,-.8);g.add(gl)});
 
+/* DEL CONCEPTO A LA EXPERIENCIA: las piezas que llevan el concepto al recorrido del evento, una al lado de otra; al tocar una se ve grande y con las flechas se pasa de a una */
+window.EXP_ITEMS=[['Cuponera','cuponera'],['Colgantes','colgantes'],['Entrada','entrada'],['Invitación','invitacion'],['Pulseras','pulseras']].map(a=>({n:a[0],src:'assets/experiencia/'+a[1]+'.webp'}));
+station({id:'experiencia',az:D(150),R:27,y:.5,title:'Del concepto a la experiencia',text:'Las piezas que llevan el concepto al evento: cuponera, colgantes, entrada, invitación y pulseras. Tocá una para verla en grande.',cam:{r:9.4,ph:.05}},g=>{
+  const row=new THREE.Group();row.position.y=.2;g.add(row);const cards=RINGS['experiencia']=[];const CW=720,CH=1020,PW=2.5,N=EXP_ITEMS.length;
+  EXP_ITEMS.forEach((it,i)=>{const cv=canvas(CW,CH),x=cv.getContext('2d'),mat=new THREE.MeshBasicMaterial({map:mkTex(cv),transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,fog:false}),m=new THREE.Mesh(new THREE.PlaneGeometry(PW,PW*CH/CW),mat);m.userData.rg='experiencia';m.userData.mg=i;m.renderOrder=3;row.add(m);
+    const im=new Image();im.onload=()=>{x.clearRect(0,0,CW,CH);const iw=CW-84,ih=iw*im.height/im.width,ix=(CW-iw)/2,iy=(CH-ih)/2,r=46;x.save();x.shadowColor='rgba(10,10,20,.45)';x.shadowBlur=34;x.shadowOffsetY=14;x.beginPath();x.moveTo(ix+r,iy);x.arcTo(ix+iw,iy,ix+iw,iy+ih,r);x.arcTo(ix+iw,iy+ih,ix,iy+ih,r);x.arcTo(ix,iy+ih,ix,iy,r);x.arcTo(ix,iy,ix+iw,iy,r);x.closePath();x.fillStyle='#fff';x.fill();x.restore();x.save();x.clip();x.drawImage(im,ix,iy,iw,ih);x.restore();mat.map.needsUpdate=true};im.src=it.src;
+    cards.push({m,i,mat})});
+  ticks.push(()=>{const wide=camera.aspect>1.15,SP=PW*.98;cards.forEach(o=>{const i=o.i;let px,py;if(wide){px=(i-(N-1)/2)*SP;py=0}else{const c=i%3,rw=Math.floor(i/3);px=(c-(i>=3?.5:1))*SP;py=(.5-rw)*PW*1.5}o.m.position.set(px,py,0)})});
+  const gl=glow('#ff3aa8',10,.04);gl.position.set(0,-1.8,-.8);g.add(gl)});
+
 /* 12 Indumentaria de staff */
 const STF=[{n:'REMERA',c:['#FA3710','#ffb347','#ff0099','#7a1fa2']},{n:'BUZO',c:['#005BFC','#25f4ee','#7c4dff','#101040']},{n:'CAMPERA',c:['#FED108','#ff7a1a','#d62976','#4f5bd5']},{n:'GORRA',c:['#01DAC7','#9ad66a','#FED108','#1a8a6a']},{n:'CREDENCIAL',c:['#FF0099','#ff6aa8','#ffc4dd','#6a00a8']},{n:'DELANTAL',c:['#FA3710','#ff9a4d','#005BFC','#101040']}];
 /* Remera 3D: a partir del mockup (frente y espalda sobre blanco) quita el fondo, separa las dos vistas
@@ -1654,7 +1664,7 @@ ST.push({id:'all',title:'Vista general',text:'El universo completo. Desde acá p
 ST.unshift({id:'seed',title:'Concepto e identidad',text:'Una semilla que contiene cuatro elementos —hacer, conectar, transformar y cuidar— y un quinto, el corazón, que los mezcla y los celebra. De acá nace todo el sistema.',az:0,R:0,y:0,pos:new V3(0,0,0),cam:{r:9.4,ph:.06,dy:.85}});
 /* ORDEN DE LA PRESENTACIÓN (el que se recorre con Siguiente), en tres actos: sistema gráfico (pósters, editoriales, pictogramas) → espacio y presencia (mapa, indumentaria, merch) → digital y participación (redes, web, app, juego) → manifiesto final.
    Las estaciones que no están en la lista (vista general) quedan fuera del recorrido pero siguen en el código: para sumarlas, agregá su id a ORDER. */
-const ORDER=['seed','agencia','posteres','graficas','campanas','editorial','pictos','senaletica','espacios','staff','merch','marketing','web','app','juego','cierre'];
+const ORDER=['seed','agencia','posteres','experiencia','graficas','campanas','editorial','pictos','senaletica','espacios','staff','merch','marketing','web','app','juego','cierre'];
 {const by={};ST.forEach(s=>by[s.id]=s);ST.length=0;ORDER.forEach(id=>{if(by[id])ST.push(by[id])});
   /* las estaciones del anillo se reparten parejo, en el orden del recorrido (el centro y el cierre no ocupan lugar en el anillo) */
   const ring=ORDER.filter(id=>id!=='seed'&&id!=='cierre'&&by[id]);/* EL DESCENSO: las estaciones bajan en espiral en zigzag; cada una mira hacia el eje (la cámara baja y, de a ratos, gira hacia la del costado) */
@@ -2120,7 +2130,7 @@ function galOpen(n,get,k0,mesh,onK){const src=get(k0);if(!src)return;GAL={n,get,
     pzb.style.transition='none';pzb.style.transform='none';const r=pzb.getBoundingClientRect(),sc=Math.max(.12,Math.min(.9,(y1-y0)/r.height));
     pzb.style.transform='translate('+((x0+x1)/2-(r.left+r.width/2))+'px,'+((y0+y1)/2-(r.top+r.height/2))+'px) scale('+sc+')';void pzb.offsetWidth;pzb.style.transition=''}
   pzb.style.transform='none';pz.classList.add('on')}
-const RING_ITEMS=()=>({merch:MERCH_ITEMS,staff:STAFF_ITEMS,senaletica:window.SEN_ITEMS||[],campanas:window.CMP_ITEMS||[]});
+const RING_ITEMS=()=>({merch:MERCH_ITEMS,staff:STAFF_ITEMS,senaletica:window.SEN_ITEMS||[],campanas:window.CMP_ITEMS||[],experiencia:window.EXP_ITEMS||[]});
 function openMg(i,id){id=id||(cur>=0&&ST[cur]&&ST[cur].id);if(id==='campanas'&&i===0){/* Campañas: el primer afiche abre el video a pantalla completa; al terminar se sigue con el resto */if(!finalVid)playFS('media/campana-video.mp4',()=>{},{bg:'#000',fade:true});return}const L=RING_ITEMS()[id],h=RINGS[id]&&RINGS[id][i];if(!L||!h)return;galOpen(L.length,k=>typeof L[k].src==='function'?L[k].src():(L[k].big||L[k].src),i,h.m)}
 window.__mg=openMg;
 let mgDn=null;cv.addEventListener('pointerdown',e=>{mgDn={x:e.clientX,y:e.clientY}});
