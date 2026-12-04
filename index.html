@@ -766,7 +766,7 @@ function scrLoad(){if(scrLoaded)return;scrLoaded=true;SCR_FILES.forEach((src,i)=
   const mg=Math.round(Math.max(x1-x0,y1-y0)*.015);x0=Math.max(0,x0-mg);y0=Math.max(0,y0-mg);x1=Math.min(W-1,x1+mg);y1=Math.min(H-1,y1+mg);
   const bw=x1-x0+1,bh=y1-y0+1,pad=Math.round(Math.max(bw,bh)*.07),cw=bw+pad*2,ch=bh+pad*2,c=canvas(cw,ch),x=c.getContext('2d');
   x.shadowColor='rgba(20,20,30,.42)';x.shadowBlur=pad*.9;x.shadowOffsetY=pad*.32;x.drawImage(t,x0,y0,bw,bh,pad,pad,bw,bh);
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:mkTex(c),transparent:true,depthTest:false,depthWrite:false,fog:false,opacity:0}));m.renderOrder=1101;m.visible=false;scrG.add(m);scrImgs[i]={m,a:cw/ch,o:0}};im.src=src})}
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:mkTex(c),transparent:true,depthTest:false,depthWrite:false,fog:false,opacity:0}));m.renderOrder=1101;m.visible=false;scrG.add(m);scrImgs[i]={m,a:cw/ch,o:0,pad}};im.src=src})}
 ticks.push(t=>{const dt=Math.min(.1,Math.max(0,t-scrLt));scrLt=t;const on=(cur===seedIdx&&elStep===2)?1:0;if(elStep>=1||(cur===seedIdx&&catStep>=1))scrLoad();
   scrK+=(on-scrK)*(1-Math.exp(-dt*5));scrG.visible=scrK>.02;if(!scrG.visible)return;
   const d=7,hh=d*Math.tan(camera.fov*Math.PI/360),hw=hh*camera.aspect,pw=Math.min(hw*2*.84,hh*2*.8*1.5),ph=pw/1.5,s=.94+.06*scrK;
@@ -2837,9 +2837,9 @@ ticks.push(t=>{const dt=Math.min(.1,Math.max(0,t-ORB.last));ORB.last=t;
   if(!ORB.drag){const dd=((tgtA-ORB.ang+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;ORB.ang+=dd*(1-Math.exp(-dt*2.4))+ORB.vel*dt}ORB.vel*=Math.exp(-dt*3);
   const tilt=ORB.tilt,sT=Math.sin(tilt),cT=Math.cos(tilt);
   let ci=0;scrImgs.forEach((o,i)=>{if(!o)return;let card=ORB.cards[i];
-    if(!card){const src=o.m.material.map.image,ar=Math.max(.74,Math.min(1.4,o.a)),CW=ar>=1?720:Math.round(720*ar),CH=ar>=1?Math.round(720/ar):720,cv=document.createElement('canvas');cv.width=CW+60;cv.height=CH+60;const x=cv.getContext('2d'),r=44;
-      x.save();x.shadowColor='rgba(20,20,30,.38)';x.shadowBlur=28;x.shadowOffsetY=10;x.fillStyle='#f7f6f2';x.beginPath();x.moveTo(30+r,30);x.arcTo(30+CW,30,30+CW,30+CH,r);x.arcTo(30+CW,30+CH,30,30+CH,r);x.arcTo(30,30+CH,30,30,r);x.arcTo(30,30,30+CW,30,r);x.closePath();x.fill();x.restore();
-      const pad=CW*.07,bw=CW-pad*2,bh=CH-pad*2,k=Math.min(bw/src.width,bh/src.height);x.drawImage(src,30+(CW-src.width*k)/2,30+(CH-src.height*k)/2,src.width*k,src.height*k);
+    if(!card){const src=o.m.material.map.image,sp=o.pad,sw=src.width-sp*2,sh=src.height-sp*2,CW=1200,CH=800,cv=document.createElement('canvas');cv.width=CW+60;cv.height=CH+60;const x=cv.getContext('2d'),r=44;
+      x.save();x.shadowColor='rgba(20,20,30,.38)';x.shadowBlur=28;x.shadowOffsetY=10;x.fillStyle='#fff';x.beginPath();x.moveTo(30+r,30);x.arcTo(30+CW,30,30+CW,30+CH,r);x.arcTo(30+CW,30+CH,30,30+CH,r);x.arcTo(30,30+CH,30,30,r);x.arcTo(30,30,30+CW,30,r);x.closePath();x.fill();x.restore();
+      /* los elementos van directo sobre la card (sin la lámina intermedia ni su sombra) */const pad=CW*.035,k=Math.min((CW-pad*2)/sw,(CH-pad*2)/sh);x.drawImage(src,sp,sp,sw,sh,30+(CW-sw*k)/2,30+(CH-sh*k)/2,sw*k,sh*k);
       const tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;card=ORB.cards[i]=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthTest:false,depthWrite:false,fog:false,opacity:0}));card.userData.ar=(CW+60)/(CH+60);ORB.g.add(card)}
     const a=ORB.ang+ci/N*Math.PI*2;card.userData.ci=ci;ci++;const ro=Ro*eC;/* salen de la esfera y se abren hacia su órbita */
     const ox=Math.cos(a)*ro,oz=Math.sin(a)*ro,py=-oz*sT*.85,pz0=oz*cT,f=Math.max(0,Math.min(1,(pz0/Math.max(.001,Ro))*.5+.5)),pop=Math.pow(f,3);
