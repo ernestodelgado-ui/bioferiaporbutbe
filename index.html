@@ -809,7 +809,7 @@ function finalOff(){if(!finalVid||fOff)return;fOff=true;if(fsFade){fvv.pause();f
   setTimeout(()=>{fvv.style.display='none';dotEl.classList.add('on')},820);
   setTimeout(()=>{fvEl.style.opacity=0;setTimeout(()=>{fvEl.style.display='none';fvv.removeAttribute('src');fvv.load()},700);setTimeout(()=>dotEl.classList.remove('on'),900);finalVid=false;fOff=false;const dn2=fsDone;fsDone=null;if(dn2)dn2();else showEndScreen()},1500)}
 fvv.addEventListener('ended',finalOff);fvv.addEventListener('error',()=>{if(finalVid)finalOff()});fvSkip.onclick=finalOff;addEventListener('keydown',e=>{if(e.key==='Escape'&&finalVid)finalOff()});
-function showEndScreen(){endScr=true;noCapSeed=true;seqOn=false;seedStep=2;seedWord=-1;catStep=0;elStep=0;seedMergeT0=tNow-10;seedFlameT0=tNow-10;wordEl.classList.remove('on');go(seedIdx);next.textContent='Volver a empezar ↺';const fb=finEl.querySelector('b');fb.textContent='Gracias';/* primero Gracias; después, Activemos el cambio */setTimeout(()=>{if(endScr&&cur===seedIdx)finEl.classList.add('on')},2200);setTimeout(()=>{if(endScr)finEl.classList.remove('on')},6200);setTimeout(()=>{if(endScr&&cur===seedIdx){fb.textContent='Activemos el cambio';finEl.classList.add('on')}},7900);}
+function showEndScreen(){endScr=true;noCapSeed=true;seqOn=false;seedStep=2;seedWord=-1;catStep=0;elStep=0;seedMergeT0=tNow-10;seedFlameT0=tNow-10;wordEl.classList.remove('on');if(window.__DESC&&__DESC.toFinale)__DESC.toFinale();go(seedIdx);next.textContent='Volver a empezar ↺';const fb=finEl.querySelector('b');fb.textContent='Gracias';/* primero Gracias; después, Activemos el cambio */setTimeout(()=>{if(endScr&&cur===seedIdx)finEl.classList.add('on')},2200);setTimeout(()=>{if(endScr)finEl.classList.remove('on')},6200);setTimeout(()=>{if(endScr&&cur===seedIdx){fb.textContent='Activemos el cambio';finEl.classList.add('on')}},7900);}
 function seedAdvance(dir){if(!started)return false;if(window.__tvOn)return true;
   if(spStep(dir))return true;
   {if(window.__OPEN&&window.__OPEN.on)return true;const D=window.__DESC;if(D&&['born','hold','return','unborn'].includes(D.mode)){if(dir>0){if(D.mode==='hold')D.startScroll();else if(D.mode==='return')D.unborn()}return true}}
@@ -1614,7 +1614,7 @@ station({id:'cierre',az:0,R:0,y:26,title:'Cierre',text:'Gracias por recorrer el 
   const logoC=document.createElement('canvas');let logoOk=false;{const im=new Image();im.onload=()=>{const fw=im.naturalWidth,fh=im.naturalHeight,fc=document.createElement('canvas');fc.width=fw;fc.height=fh;const fx=fc.getContext('2d',{willReadFrequently:true});fx.drawImage(im,0,0);const d=fx.getImageData(0,0,fw,fh),p=d.data;let hasA=false;for(let i=3;i<p.length;i+=4)if(p[i]<250){hasA=true;break}
     let x0=fw,y0=fh,x1=0,y1=0;for(let y=0;y<fh;y++)for(let xx=0;xx<fw;xx++){const i=(y*fw+xx)*4,al=hasA?p[i+3]/255:Math.min(1,Math.max(0,(255-p[i+1])/215));p[i]=207;p[i+1]=32;p[i+2]=39;p[i+3]=al*255;if(al>.5){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}}
     fx.putImageData(d,0,0);const cw=x1-x0+1,ch=y1-y0+1;logoC.width=cw;logoC.height=ch;logoC.getContext('2d').drawImage(fc,x0,y0,cw,ch,0,0,cw,ch);logoOk=true};im.src='assets/logo-butbe.webp'}
-  const paintSig=()=>{sgx.clearRect(0,0,SW,SH);if(!logoOk)return;const w=860,hh=w*logoC.height/logoC.width;sgx.drawImage(logoC,(SW-w)/2,SH*.5-hh*.5,w,hh)}
+  let sigDone=false;/* el logo puede terminar de cargar después de arrancar el cierre (se pide al final de la cola): se vuelve a pintar apenas está */const paintSig=()=>{sgx.clearRect(0,0,SW,SH);if(!logoOk)return;sigDone=true;const w=860,hh=w*logoC.height/logoC.width;sgx.drawImage(logoC,(SW-w)/2,SH*.5-hh*.5,w,hh)}
   /* línea de tiempo de cada bloque: instante de cada letra */
   const delay=(ch,li,ci)=>.05+((ci*37+li*11)%7)*.007+(ch==='.'?.5:ch===','?.28:ch===':'?.65:0);
   /* cada bloque entra en fade, línea por línea (escalonado corto), se lee un rato proporcional a su largo y sale en fade */
@@ -1636,7 +1636,7 @@ station({id:'cierre',az:0,R:0,y:26,title:'Cierre',text:'Gracias por recorrer el 
     /* cursor de máquina: parpadea mientras escribe y un rato después */
     if(false&&cursor&&(lt<k.typeDur+1.2||b.final)&&Math.floor(t*2)%2===0&&!(b.final&&lt>k.typeDur+.8)){x.fillStyle='rgba(242,242,238,.85)';x.fillRect(cursor.x,cursor.y-cursor.h/2,4,cursor.h)}
     /* firma del último bloque */
-    if(b.sign&&lt>k.typeDur+.5){const p=Math.min(1,(lt-k.typeDur-.5)/3.2),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    if(b.sign&&lt>k.typeDur+.5){if(!sigDone)paintSig();const p=Math.min(1,(lt-k.typeDur-.5)/3.2),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
       tx2.clearRect(0,0,SW,SH);tx2.globalCompositeOperation='source-over';tx2.drawImage(sg,0,0);tx2.globalCompositeOperation='destination-in';
       const ex=-40+(SW+120)*e,/* recorre toda la palabra, hasta pasar la última letra */gr=tx2.createLinearGradient(ex-70,0,ex+10,0);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');tx2.fillStyle=gr;tx2.fillRect(0,0,SW,SH);tx2.globalCompositeOperation='source-over';
       const sw=740,sh=sw*SH/SW,sx0=(W-sw)/2,sy0=H*.27;x.drawImage(tmp,sx0,sy0,sw,sh);
@@ -1649,7 +1649,7 @@ station({id:'cierre',az:0,R:0,y:26,title:'Cierre',text:'Gracias por recorrer el 
   cv.addEventListener('pointerup',e=>{if(state==='run'&&cur>=0&&ST[cur].id==='cierre'&&dnC&&Math.hypot(e.clientX-dnC.x,e.clientY-dnC.y)<6)skip=true});let dnC=null;cv.addEventListener('pointerdown',e=>{dnC={x:e.clientX,y:e.clientY}});
   ticks.push(t=>{document.body.classList.toggle('cierre',cur>=0&&ST[cur].id==='cierre');/* en el cierre se ve solo el texto: sin título ni contador */
     const on=cur>=0&&ST[cur].id==='cierre'&&(state!=='idle'||camera.position.distanceTo(g.position)<15);
-    if(on&&state==='idle'){state='run';t0=t;reset();paintSig();/* sin audio propio: en las palabras finales suena el segundo tema de fondo */}
+    if(on&&state==='idle'){state='run';t0=t;reset();sigDone=false;paintSig();/* sin audio propio: en las palabras finales suena el segundo tema de fondo */}
     if(!on&&state!=='idle'){if(!offAt)offAt=t;if(t-offAt>2){state='idle';offAt=0;reset();if(aud)aud.pause()}}else if(on)offAt=0;
     if(state==='idle')return;
     if(aud&&!aud.paused){const c=aud.currentTime;if(c>=AUD_END)aud.pause();else{aud.volume=Math.max(0,Math.min(1,c/1.2,(AUD_END-c)/AUD_FADE));/* al terminar los textos del final, el sonido se apaga con un fade */if(endT>=0){const kf=Math.max(0,1-(t-endT)/2.5);aud.volume=Math.min(aud.volume,kf);if(kf<=0)aud.pause()}}}
@@ -2393,6 +2393,8 @@ DESC.startScroll=()=>{DESC.mode='scroll';DESC.on=true;DESC.sT0=tNow;snapI=0;scen
 DESC.exit=()=>{scene.fog.density=.012;DESC.on=false;DESC.mode='return';document.documentElement.classList.remove('scrolling');document.body.classList.remove('desc');sizeSpacer();scrollTo(0,0);uD=0;
   finale=false;noCapSeed=true;seedStep=2;seedWord=-1;catStep=0;elStep=0;seedMergeT0=tNow-10;seedFlameT0=tNow-10;wordEl.classList.remove('on');go(seedIdx);dispatchEvent(new Event('resize'))};
 DESC.unborn=()=>{DESC.mode='unborn';bornT=tNow};
+/* pantalla final (después del video de la publicidad): si todavía estaba el descenso por scroll, se vuelve al modo del final (objeto del centro, luces que lo rodean y BUTBE en rojo) */
+DESC.toFinale=()=>{if(DESC.mode==='finale')return;scene.fog.density=.012;DESC.on=false;DESC.mode='finale';DESC.dark=1;DESC.lit=0;document.documentElement.classList.remove('scrolling');document.body.classList.remove('desc');sizeSpacer();scrollTo(0,0);uD=0;thOv=false;setTheme(false);dispatchEvent(new Event('resize'))};
 
 /* ---------- scroll por pasos: un scroll largo lleva a la siguiente imagen o estación y queda centrada ---------- */
 const SNAPS=[];for(let n=0;n<SCR_N;n++)SNAPS.push((n+.5)*EXTRA/SCR_N);for(let k=1;k<=J;k++)SNAPS.push(EXTRA+k);
